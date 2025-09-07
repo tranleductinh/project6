@@ -1,0 +1,226 @@
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --brand-color: #8b90ff;
+  --base-color: #f2f4f8;
+  --surface-color: #fff;
+  --text-color: #191b23;
+  --secondary-text-color: #3c404f;
+  --base-transparent-90: rgba(247, 247, 247, 0.9);
+  --base-transparent-100: rgba(247, 247, 247, 1);
+  --font-size-sm: 19px;
+  --font-size-md: 24px;
+  --font-size-lg: 38px;
+}
+
+.dark-theme {
+  --brand-color: #8b90ff;
+  --base-color: #1e1f26;
+  --surface-color: #2c2f38;
+  --text-color: #f0f0f0;
+  --secondary-text-color: #b0b3c0;
+  --base-transparent-90: rgba(30, 31, 38, 0.9);
+  --base-transparent-100: rgba(30, 31, 38, 1);
+}
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--base-color);
+  font-size: var(--font-size-sm);
+}
+h1 {
+  font-weight: bold;
+  color: var(--text-color);
+  font-size: var(--font-size-lg);
+}
+h2 {
+  font-weight: bold;
+  color: var(--text-color);
+  font-size: var(--font-size-md);
+}
+p {
+  color: var(--secondary-text-color);
+  font-size: var(--font-size-sm);
+}
+
+button {
+  font-size: var(--font-size-md);
+  font-family: "Poppins", sans-serif;
+  color: var(--text-color);
+  cursor: pointer;
+  border-radius: 7px;
+  border: none;
+  background: var(--brand-color);
+  padding: 15px 20px;
+  font-weight: bold;
+}
+.icon__toggle {
+  background-color: var(--brand-color);
+  padding: 15px 20px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.icon__light {
+  display: none;
+}
+.dark-theme .icon__light {
+  display: block;
+  fill: yellow;
+}
+.dark-theme .icon__dark {
+  display: none;
+}
+.icon__dark {
+  fill: white;
+}
+.header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 50px 40px;
+}
+.header__actions {
+  display: flex;
+  gap: 30px;
+}
+.notes {
+  padding: 0 40px;
+}
+.notes__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(1, 1fr);
+  row-gap: 10px;
+  column-gap: 10px;
+}
+.note-card {
+  max-height: 106px;
+  height: 100%;
+  background: var(--surface-color);
+  border-radius: 7px;
+  padding: 20px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+}
+dialog[open] {
+  border: none;
+  border-radius: 10px;
+  padding: 30px;
+  max-width: 400px;
+  width: 100%;
+  background-color: var(--surface-color);
+  display: flex;
+  flex-direction: column;
+  margin: auto auto;
+}
+.dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+label {
+  font-weight: bold;
+}
+.dialog__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-color);
+}
+.dialog__close {
+  cursor: pointer;
+}
+.dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--text-color);
+}
+.dialog__container {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.dialog__button {
+  padding: 10px 15px;
+  font-size: var(--font-size-sm);
+}
+.button__close {
+  background: var(--base-color);
+}
+.dialog__input {
+  padding: 10px 15px;
+  border-radius: 7px;
+  background-color: var(--base-color);
+  color: var(--text-color);
+  font-size: var(--font-size-sm);
+  border: 2px solid transparent;
+  font-family: "Poppins", sans-serif;
+}
+input {
+  outline: none;
+}
+input:focus {
+  border-color: var(--brand-color);
+}
+textarea {
+  outline: none;
+}
+textarea:focus {
+  border-color: var(--brand-color);
+}
+
+@media (max-width: 768px) {
+  .notes__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .notes__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  :root {
+    --font-size-sm: 16px !important;
+    --font-size-md: 20px !important;
+    --font-size-lg: 28px !important;
+  }
+  .header {
+    padding: 30px 10px
+  }
+  button {
+    padding: 10px;
+  }
+  .header__actions {
+    gap: 7px;
+  }
+  .icon__toggle {
+    padding: 10px;
+  }
+}
+@media (max-width: 480px) {
+  :root {
+    --font-size-sm: 12px !important;
+    --font-size-md: 16px !important;
+    --font-size-lg: 22px !important;
+  }
+  .notes__list {
+    gap: 10px;
+    grid-template-columns: 1fr;
+  }
+}
