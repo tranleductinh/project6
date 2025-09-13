@@ -16,7 +16,7 @@
     <header class="header">
       <h1 class="header__title">Quick Notes</h1>
       <div class="header__actions">
-        <button class="button button--primary header__button" id="openDialog">
+        <button class="button button--primary header__button" onClick="openDialog()">
           + Add Note
         </button>
         <div class="icon__toggle" id="toggle">
@@ -46,18 +46,27 @@
       </div>
     </header>
     <main class="notes">
-      <div class="notes__list">
-        <article class="note-card">
-          <h2 class="note-card__title">1</h2>
-          <p class="note-card__content">2</p>
-        </article>
+      <div id="notes_list" class="notes__list">
+        
       </div>
     </main>
     <dialog id="dialog">
-      <form class="dialog__form">
+      <form id="dialog_form" class="dialog__form">
         <div class="dialog__header">
           <h2>Add Note</h2>
-          <div class="dialog__close" id="closeDialog">X</div>
+          <div class="dialog__close" id="closeDialog" onclick="closeDialog()">
+            <div class="card__title-close">
+              <svg
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 640 640"
+              >
+                <path
+                  d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"
+                />
+              </svg>
+            </div>
+          </div>
         </div>
         <div class="dialog__body">
           <div class="dialog__container">
@@ -66,6 +75,8 @@
               class="dialog__input"
               type="text"
               placeholder="Enter note title..."
+              id="title"
+              required
             />
           </div>
           <div class="dialog__container">
@@ -77,11 +88,17 @@
               rows="5"
               placeholder="Write your note here..."
               class="dialog__input"
+              required
             ></textarea>
           </div>
         </div>
-        <div class="dialog__footer" id="closeDialog">
-          <button class="dialog__button button__close" type="submit">
+        <div class="dialog__footer">
+          <button
+            id="closeDialogAdd"
+            class="dialog__button button__close"
+            type="button"
+            onclick="closeDialog()"
+          >
             Close
           </button>
           <button class="dialog__button button__save" type="submit">
@@ -90,6 +107,62 @@
         </div>
       </form>
     </dialog>
+    <!-- <dialog id="dialogEdit">
+      <form id="dialogFormEdit" class="dialog__form">
+        <div class="dialog__header">
+          <h2>Edit Note</h2>
+          <div class="dialog__close" id="closeDialogEdit">
+            <div class="card__title-close">
+              <svg
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 640 640"
+              >
+                <path
+                  d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="dialog__body">
+          <div class="dialog__container">
+            <label for="title">Title</label>
+            <input
+              class="dialog__input"
+              type="text"
+              placeholder="Enter note title..."
+              id="edit_title"
+              required
+            />
+          </div>
+          <div class="dialog__container">
+            <label for="content">Content</label>
+            <textarea
+              name="content"
+              id="edit_content"
+              cols="30"
+              rows="5"
+              placeholder="Write your note here..."
+              class="dialog__input"
+              required
+            ></textarea>
+          </div>
+        </div>
+        <div class="dialog__footer">
+          <button
+            id="closeDialogButtonEdit"
+            class="dialog__button button__close"
+            type="button"
+          >
+            Close
+          </button>
+          <button class="dialog__button button__save" type="submit">
+            Save Note
+          </button>
+        </div>
+      </form>
+    </dialog> -->
     <script src="script.js"></script>
   </body>
 </html>

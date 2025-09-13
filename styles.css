@@ -57,15 +57,25 @@ button {
   background: var(--brand-color);
   padding: 15px 20px;
   font-weight: bold;
+  transition-duration: 300ms;
+}
+button:hover {
+  transform: scale(1.02);
+  transition-duration: 300ms;
 }
 .icon__toggle {
-  background-color: var(--brand-color);
+  background-color: var(--surface-color);
   padding: 15px 20px;
   border: none;
   border-radius: 7px;
   cursor: pointer;
   display: flex;
   align-items: center;
+  transition-duration: 300ms;
+}
+.icon__toggle:hover {
+  transition-duration: 300ms;
+  transform: scale(1.02);
 }
 .icon__light {
   display: none;
@@ -78,7 +88,7 @@ button {
   display: none;
 }
 .icon__dark {
-  fill: white;
+  fill: black;
 }
 .header {
   width: 100%;
@@ -106,11 +116,84 @@ button {
   height: 100%;
   background: var(--surface-color);
   border-radius: 7px;
-  padding: 20px 20px 80px;
+  padding: 20px 20px 130px 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   cursor: pointer;
+  transition-duration: 300ms;
+}
+.note-card:hover {
+  transform: scale(1.02);
+  transition-duration: 300ms;
+}
+.note-card:hover .card__title-right {
+  display: flex;
+}
+.notes__list-empty {
+  text-align: center;
+  width: 300px;
+}
+.notes__list-empty h2{
+  color: var(--secondary-text-color);
+  margin-bottom: 10px;
+}
+.notes__list-empty p{
+  margin-bottom: 30px;
+}
+.card__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card__title-right {
+  display: none;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.card__title-right svg {
+  fill: var(--text-color);
+}
+.card__title-edit {
+  padding: 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition-duration: 300ms;
+  background-color: var(--base-color);
+  display: flex;
+}
+
+.card__title-close {
+  padding: 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition-duration: 300ms;
+  background-color: var(--base-color);
+  display: flex;
+}
+.card__title-close svg {
+  fill: var(--text-color);
+}
+.card__title-edit:hover {
+  transform: scale(1.02);
+  transition-duration: 300ms;
+}
+.card__title-delete {
+  padding: 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition-duration: 300ms;
+  background-color: var(--surface-color);
+}
+.card__title-close:hover {
+  transform: scale(1.02);
+  transition-duration: 300ms;
+  background-color: rgb(241, 64, 64);
+}
+.card__title-delete:hover {
+  background-color: var(--base-transparent-90);
+  transition-duration: 300ms;
 }
 dialog[open] {
   border: none;
@@ -123,6 +206,7 @@ dialog[open] {
   flex-direction: column;
   margin: auto auto;
 }
+
 .dialog__form {
   display: flex;
   flex-direction: column;
@@ -201,13 +285,13 @@ textarea:focus {
     --font-size-lg: 28px !important;
   }
   .header {
-    padding: 30px 10px
+    padding: 30px 10px;
   }
   button {
     padding: 10px;
   }
   .header__actions {
-    gap: 7px;
+    gap: 10px;
   }
   .icon__toggle {
     padding: 10px;
@@ -222,5 +306,8 @@ textarea:focus {
   .notes__list {
     gap: 10px;
     grid-template-columns: 1fr;
+  }
+  dialog[open] {
+    max-width: 300px;
   }
 }
